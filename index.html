@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dibya Italia Restaurant</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&display=swap"
+        rel="stylesheet">
+</head>
+<body>
+    <div id="preloader">
+        <div class="loader"></div>
+    </div>
+    <!-- Scroll-->
+    <button id="topBtn">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+    <!-- Chatbot-->
+    <div class="chatbot">
+        <button id="chatBtn">💬</button>
+        <div class="chatbox">
+            <h3>Dibya Italia Assistant</h3>
+            <p>Hello! How can we help you today?</p>
+            <input type="text"
+                placeholder="Type your query...">
+            <button>Send</button>
+        </div>
+    </div>
+    <header>
+        <div class="logo-section">
+            <img src="logo.png"
+                alt="Restaurant Logo">
+            <h2>DIBYA ITALIA</h2>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#home">HOME</a></li>
+                <li><a href="#menu">MENU</a></li>
+                <li><a href="#orders">ORDERS</a></li>
+                <li><a href="#contact">CUSTOMER CARE</a></li>
+            </ul>
+        </nav>
+        <div class="nav-right">
+            <button id="theme-toggle">
+                🌙
+            </button>
+            <div class="cart-icon">
+                🛒
+                <span id="cart-count">0</span>
+            </div>
+        </div>
+    </header>
+    <section class="greeting">
+        <h2 id="greeting-text">
+            Welcome!
+        </h2>
+        <div id="clock"></div>
+    </section>
+    <section id="home" class="home-section">
+        <div class="home-left"
+            data-aos="fade-right">
+            <h1>ABOUT US</h1>
+            <h3 class="typing"></h3>
+            <p>
+                Welcome to Dibya Italia, where authentic Italian
+                flavors meet warm hospitality.
+
+                Our restaurant is dedicated to bringing the rich
+                culinary traditions of Italy to your table using
+                fresh ingredients, time-honored recipes, and a
+                passion for great food.
+
+                From handcrafted pasta to wood-fired pizzas,
+                every dish is prepared with care to create an
+                unforgettable dining experience.
+
+            </p>
+            <button class="order-btn">
+                ORDER NOW →
+            </button>
+        </div>
+        <div class="home-right"
+            data-aos="zoom-in">
+            <div class="collage-container">
+                <img src="collage.png"
+                alt="Italian Food Collage"
+                class="collage-img">
+            </div>
+        </div>
+    </section>
+    <section id="menu"
+        class="menu-section">
+        <h1 data-aos="fade-up">
+            OUR MENU
+        </h1>
+        <div class="menu-container">
+
+            <!-- Card-1-->
+
+            <div class="food-card"
+                data-aos="zoom-in">
+                <img src="caprese salad.jpg">
+                <h3>🥗 Caprese Salad</h3>
+                <p>₹600</p>
+                <p>
+                    Fresh mozzarella, juicy tomatoes, and fragrant basil come together in this classic Italian favorite. Light, refreshing, and drizzled with a touch of olive oil for the perfect start to your meal.
+                </p>
+                <button
+                    onclick="addToCart('Caprese Salad',250)">
+                    Add To Cart
+                </button>
+            </div>
+
+            <!-- Card-2 -->
+
+            <div class="food-card"
+                data-aos="zoom-in">
+                <img src="garlic bread.jpg">
+                <h3>🥖 Garlic Bread</h3>
+                <p>₹480</p>
+                <p>
+                    Golden-baked bread infused with rich garlic butter and herbs. Crispy on the outside, soft on the inside, and impossible to resist.
+                </p>
+                <button
+                    onclick="addToCart('Garlic Bread',180)">
+                    Add To Cart
+                </button>
+            </div>
+
+            <!-- Card-3 -->
+
+            <div class="food-card"
+                data-aos="zoom-in">
+                <img src="spagehtti.jpg">
+                <h3>🍝 Spaghetti Carbonara</h3>
+                <p>₹650</p>
+                <p>
+                    A timeless Roman classic featuring perfectly cooked spaghetti coated in a creamy, savory sauce. Rich flavors and comforting textures make every bite unforgettable.
+                </p>
+                <button
+                    onclick="addToCart('Spaghetti Carbonara',350)">
+                    Add To Cart
+                </button>
+            </div>
+
+            <!-- Card-4 -->
+
+            <div class="food-card"
+                data-aos="zoom-in">
+                <img src="lasagna.jpg">
+                <h3>🍝 Lasagna</h3>
+                <p>₹600</p>
+                <p>
+                    Layers of tender pasta, flavorful sauce, and melted cheese baked to perfection. Our lasagna is a hearty Italian comfort dish that feels like home.
+                </p>
+                <button
+                    onclick="addToCart('Lasagna',400)">
+                    Add To Cart
+                </button>
+            </div>
+
+            <!-- Card-5 -->
+
+            <div class="food-card"
+                data-aos="zoom-in">
+                <img src="four cheese.webp">
+                <h3>🍕 Quattro Formaggi (Four Cheese Pizza)</h3>
+                <p>₹850</p>
+                <p>
+                    A cheese lover's dream topped with a delicious blend of four premium cheeses. Every slice offers a rich, creamy, and irresistibly cheesy experience.
+                </p>
+                <button
+                    onclick="addToCart('Quattro Formaggi (Four Cheese Pizza)',450)">
+                    Add To Cart
+                </button>
+            </div>
+
+            <!-- Card-6 -->
+
+            <div class="food-card"
+                data-aos="zoom-in">
+                <img src="alfredo.png">
+                <h3>🍝 Linguine Alfredo</h3>
+                <p>₹700</p>
+                <p>
+                    Silky linguine tossed in a velvety Alfredo sauce made with premium cheese and cream. Simple, elegant, and wonderfully satisfying.
+                </p>
+                <button
+                    onclick="addToCart('Linguine Alfredo',500)">
+                    Add To Cart
+                </button>
+            </div>
+
+            <!-- Card-7 -->
+
+            <div class="food-card"
+                data-aos="zoom-in">
+                <img src="chicken parmesan.jpg">
+                <h3>🍗 Chicken Parmesan</h3>
+                <p>₹620</p>
+                <p>
+                    Crispy breaded chicken topped with savory tomato sauce and melted cheese. Served hot and bursting with authentic Italian flavor.
+                </p>
+                <button
+                    onclick="addToCart('Chicken Parmesan',220)">
+                    Add To Cart
+                </button>
+            </div>
+
+            <!-- Card-8 -->
+
+            <div class="food-card"
+                data-aos="zoom-in">
+                <img src="lemon chicken.jpg">
+                <h3>🍋 Pollo al Limone (Lemon Chicken)</h3>
+                <p>₹780</p>
+                <p>
+                    Tender chicken cooked in a bright, zesty lemon sauce that perfectly balances freshness and flavor. A light yet satisfying Italian classic.
+                </p>
+                <button
+                    onclick="addToCart('Pollo al Limone (Lemon Chicken)',380)">
+                    Add To Cart
+                </button>
+            </div>
+
+            <!-- Card-9 -->
+
+            <div class="food-card"
+                data-aos="zoom-in">
+                <img src="tiramisu.jpg">
+                <h3>🍰 Tiramisu</h3>
+                <p>₹680</p>
+                <p>
+                    Our signature Italian dessert featuring delicate layers of coffee-soaked sponge and smooth mascarpone cream. Sweet, creamy, and elegantly indulgent.
+                </p>
+                <button
+                    onclick="addToCart('Tiramisu',380)">
+                    Add To Cart
+                </button>
+            </div>
+
+            <!-- Card-10 -->
+
+            <div class="food-card"
+                data-aos="zoom-in">
+                <img src="panna cota.webp">
+                <h3>🍮 Panna Cotta</h3>
+                <p>₹880</p>
+                <p>
+                    A silky-smooth Italian custard with a delicate sweetness and luxurious texture. The perfect way to end your dining experience.
+                </p>
+                <button
+                    onclick="addToCart('Pollo al Limone (Lemon Chicken)',380)">
+                    Add To Cart
+                </button>
+            </div>
+
+            <!-- Card-11 -->
+
+            <div class="food-card"
+                data-aos="zoom-in">
+                <img src="lemonade.webp">
+                <h3>🍋 Fresh Lemonade</h3>
+                <p>₹480</p>
+                <p>
+                    Freshly squeezed lemons blended into a refreshing drink that is both sweet and tangy. A cool companion for any meal.
+                </p>
+                <button
+                    onclick="addToCart('Panna Cotta)',380)">
+                    Add To Cart
+                </button>
+            </div>
+
+            <!-- Card-12 -->
+
+            <div class="food-card"
+                data-aos="zoom-in">
+                <img src="italian soda.jpg">
+                <h3>🥤 Italian Soda</h3>
+                <p>₹500</p>
+                <p>
+                    A sparkling and refreshing beverage bursting with vibrant flavors. Light, bubbly, and crafted to bring a touch of Italian charm to your table.
+                </p>
+                <button
+                    onclick="addToCart('Pollo al Limone (Lemon Chicken)',380)">
+                    Add To Cart
+                </button>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Orders -->
+
+    <section id="orders"
+        class="orders-section">
+        <h1>Your Orders</h1>
+        <div id="cart-items">
+        </div>
+        <h2>
+            Total:
+            ₹<span id="total">0</span>
+        </h2>
+        <button id="checkoutBtn">
+            Checkout
+        </button>
+    </section>
+
+    <!-- FAQ -->
+
+    <section class="faq-section">
+        <h1>Frequently Asked Questions</h1>
+        <div class="accordion">
+            <div class="question">
+                Do you offer delivery?
+            </div>
+            <div class="answer">
+                Yes, we deliver throughout the city.
+            </div>
+            <div class="question">
+                Do you have vegetarian dishes?
+            </div>
+            <div class="answer">
+                Absolutely! Many of our dishes are vegetarian.
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+
+    <section id="contact"
+        class="contact-section">
+        <h1>Customer Care</h1>
+        <form id="contactForm">
+            <input type="text"
+                id="name"
+                placeholder="Your Name">
+            <input type="email"
+                id="email"
+                placeholder="Your Email">
+            <textarea
+                id="message"
+                placeholder="Describe your query..."
+                maxlength="300"></textarea>
+            <p>
+                Characters:
+                <span id="charCount">
+                    0
+                </span>/300
+            </p>
+            <button type="submit">
+                Submit
+            </button>
+        </form>
+        <div class="contact-details">
+            <p>
+                📞 +91 1234567890
+            </p>
+            <p>
+                ✉ dibyaitalia.support@gmail.com
+            </p>
+        </div>
+    </section>
+    <section class="counter-section">
+        <div class="counter-box">
+            <h2 class="counter"
+                data-target="5000">
+                0
+            </h2>
+            <p>Happy Customers</p>
+        </div>
+        <div class="counter-box">
+            <h2 class="counter"
+                data-target="150">
+                0
+            </h2>
+            <p>Italian Dishes</p>
+        </div>
+        <div class="counter-box">
+            <h2 class="counter"
+                data-target="12">
+                0
+            </h2>
+            <p>Years Experience</p>
+        </div>
+    </section>
+    <footer>
+        <p>
+            © 2026 Dibya Italia Restaurant.
+            All Rights Reserved.
+        </p>
+        <div class="socials">
+            <i class="fab fa-facebook"></i>
+            <i class="fab fa-instagram"></i>
+            <i class="fab fa-twitter"></i>
+        </div>
+    </footer>
+    <!-- JQUERY -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <!-- AOS -->
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <!-- JS -->
+    <script src="script.js"></script>
+</body>
+</html>
